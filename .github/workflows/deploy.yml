@@ -74,7 +74,8 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           script: |
             docker compose -f /home/${{ secrets.PRO_USERNAME }}/docker/evoramail/pro-compose.yaml up -d
-            docker image prune -a -f
+            # Solo las imagenes de esta aplicacion (quedan las 3 ultimas): el servidor es compartido con otras
+            docker images arkeerodev/evoramail --format '{{.Repository}}:{{.Tag}}' | tail -n +4 | xargs -r docker rmi || true
 
       - name: Create a GitHub release
         uses: ncipollo/release-action@v1
